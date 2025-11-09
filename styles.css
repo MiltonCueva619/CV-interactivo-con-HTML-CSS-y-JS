@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap');
+
+/* Variables de color */
+:root {
+    --color-primario: #5106e8;
+    --color-secundario: #1f253d;
+    --color-fondo: #272d4a;
+    --color-texto: #ffffff;
+}
+
+/* Reinicio de márgenes */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos del cuerpo */
+body {
+    background-color: white;
+    color: var(--color-texto);
+    font-family: 'Ubuntu', sans-serif;
+}
+
+/* Contenedor principal */
+.container {
+    background-color: var(--color-secundario);
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    width: 80%;
+    margin: 2rem auto;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Cabecera */
+.cabecera {
+    display: flex;
+    align-items: center;
+    background-image: url('assets/cabecera.avif');
+    background-size: cover;
+    background-position: center;
+    padding: 2rem;
+    color: white;
+    position: relative;
+}
+
+.cabecera::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 0;
+}
+
+.cabecera > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Imagen */
+.imagen-perfil {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid var(--color-primario);
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+    flex-shrink: 0;
+}
+
+.imagen-perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Información personal */
+.informacion-personal {
+    margin-left: 2rem;
+    font-size: 1.2rem;
+}
+
+.nombre_perfil {
+    font-size: 2rem;
+}
+
+.informacion-contacto p {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Perfil profesional */
+.perfil-profesional {
+    background-color: var(--color-fondo);
+    padding: 2rem;
+}
+
+.perfil-profesional h3 {
+    margin-bottom: 1rem;
+}
+
+/* Contenido principal */
+.contenido_cv {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Habilidades */
+.habilidades {
+    flex: 1 1 35%;
+    background-color: var(--color-primario);
+    padding: 2rem;
+}
+
+.habilidades h3 {
+    margin-bottom: 0.5rem;
+}
+
+.habilidades ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Hover en habilidades */
+.habilidades li:hover {
+    color: yellow;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Botón toggle */
+.toggle-btn {
+    background: white;
+    color: var(--color-primario);
+    border: none;
+    padding: 0.3rem 0.7rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 0.5rem;
+}
+
+.toggle-btn:hover {
+    background: var(--color-fondo);
+    color: white;
+}
+
+/* Redes */
+.informacion-contacto-redes a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.informacion-contacto-redes a:hover {
+    text-decoration: underline;
+}
+
+/* Formación y experiencia */
+.formacion-experiencia {
+    flex: 1 1 65%;
+    padding: 2rem;
+    background-color: var(--color-secundario);
+}
+
+.descripcion-puesto {
+    margin-top: 0.5rem;
+    text-align: justify;
+}
+
+/* Footer */
+footer {
+    background-color: var(--color-fondo);
+    text-align: center;
+    padding: 1rem;
+    color: white;
+    font-size: 0.9rem;
+}
+
+/* Responsividad */
+@media (max-width: 900px) {
+    .cabecera {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .informacion-personal {
+        margin-left: 0;
+        margin-top: 1rem;
+    }
+
+    .contenido_cv {
+        flex-direction: column;
+    }
+
+    .habilidades,
+    .formacion-experiencia {
+        width: 100%;
+    }
+}
